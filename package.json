@@ -1,0 +1,12 @@
+{
+  "name": "smart-traffic-atcs-dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "lint": "npm --workspace frontend run lint"
+  },
+  "workspaces": [
+    "frontend"
+  ]
+}
