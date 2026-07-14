@@ -87,16 +87,16 @@ function GlassPanel({ className = "", children }: { className?: string; children
 export default function DashboardPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#020915] text-white">
-      <div className="relative min-h-screen p-5">
+      <div className="relative min-h-screen p-3 sm:p-4 max-w-[1920px] mx-auto">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_38%,rgba(20,184,166,0.18),transparent_24%),radial-gradient(circle_at_80%_18%,rgba(37,99,235,0.18),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.45),#020915_88%)]" />
         <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(56,189,248,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(56,189,248,0.08)_1px,transparent_1px)] [background-size:72px_72px]" />
 
         <MapStage />
 
-        <div className="relative z-20 grid min-h-[calc(100vh-40px)] grid-cols-1 gap-5 xl:grid-cols-[550px_1fr_500px]">
+        <div className="relative z-20 grid min-h-[calc(100vh-40px)] gap-3 sm:gap-3 md:gap-4 grid-cols-1 md:grid-cols-[1fr_1.2fr_1fr] pb-32 md:pb-0">
           <LeftColumn />
 
-          <section className="pointer-events-none relative hidden min-h-[720px] xl:block">
+          <section className="pointer-events-none relative hidden min-h-[720px] md:block">
             <HeaderCenter />
             <MapControls />
           </section>
@@ -113,56 +113,57 @@ export default function DashboardPage() {
 
 function TopHeader() {
   return (
-    <header className="pointer-events-none absolute left-5 right-5 top-5 z-30 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-start">
-      <div className="pointer-events-auto flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-300 via-emerald-500 to-blue-700 shadow-lg shadow-emerald-500/20">
+    <header className="pointer-events-none absolute left-3 right-3 top-3 sm:left-4 sm:right-4 sm:top-4 z-30 grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-[1fr_auto_1fr] lg:items-start">
+      <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-3">
+        <div className="flex h-8 sm:h-10 w-8 sm:w-10 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-300 via-emerald-500 to-blue-700 shadow-lg shadow-emerald-500/20 flex-shrink-0">
           <span className="text-xs font-black text-white">BDG</span>
         </div>
-        <div>
-          <h1 className="text-xl font-black tracking-wide">ATCS KOTA BANDUNG</h1>
-          <p className="text-sm text-slate-300">Smart Traffic Management System</p>
+        <div className="min-w-0">
+          <h1 className="text-sm sm:text-base font-black tracking-tight truncate">ATCS KOTA BANDUNG</h1>
+          <p className="text-xs text-slate-300 truncate">Smart Traffic Management System</p>
         </div>
       </div>
 
-      <div className="pointer-events-auto hidden gap-3 lg:flex">
-        <GlassPanel className="flex h-16 min-w-80 items-center divide-x divide-white/10 px-6">
-          <div className="pr-6">
-            <p className="text-xl font-black">14:32:45</p>
+      <div className="pointer-events-auto hidden gap-1.5 sm:gap-2 lg:flex flex-wrap lg:flex-col lg:gap-2">
+        <GlassPanel className="flex h-12 sm:h-13 min-w-max sm:min-w-72 items-center divide-x divide-white/10 px-3 sm:px-4 text-xs sm:text-sm">
+          <div className="pr-3 sm:pr-4">
+            <p className="font-black text-sm">14:32:45</p>
             <p className="text-xs text-slate-300">14 Juli 2026, Senin</p>
           </div>
-          <div className="flex items-center gap-3 px-6">
-            <CloudSunBold className="text-yellow-300" size={32} />
+          <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4">
+            <CloudSunBold className="text-yellow-300" size={20} />
             <div>
-              <p className="font-bold">28°C</p>
+              <p className="font-bold text-sm">28°C</p>
               <p className="text-xs text-slate-300">Cerah</p>
             </div>
           </div>
         </GlassPanel>
-        <GlassPanel className="flex h-16 items-center divide-x divide-white/10 px-6">
-          <div className="flex items-center gap-3 pr-6">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border-4 border-emerald-400 text-emerald-300" />
+        <GlassPanel className="flex h-12 sm:h-13 items-center divide-x divide-white/10 px-3 sm:px-4 text-xs sm:text-sm">
+          <div className="flex items-center gap-1.5 sm:gap-2 pr-3 sm:pr-4">
+            <span className="flex h-6 sm:h-7 w-6 sm:w-7 items-center justify-center rounded-full border-3 border-emerald-400 text-emerald-300 text-xs" />
             <div>
               <p className="text-xs font-semibold">CCTV Online</p>
-              <p className="text-xl font-black">128</p>
+              <p className="font-black text-sm">128</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 pl-6">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border-4 border-red-400 text-red-300" />
+          <div className="flex items-center gap-1.5 sm:gap-2 pl-3 sm:pl-4">
+            <span className="flex h-6 sm:h-7 w-6 sm:w-7 items-center justify-center rounded-full border-3 border-red-400 text-red-300 text-xs" />
             <div>
               <p className="text-xs font-semibold">CCTV Offline</p>
-              <p className="text-xl font-black">4</p>
+              <p className="font-black text-sm">4</p>
             </div>
           </div>
         </GlassPanel>
       </div>
 
-      <div className="pointer-events-auto flex justify-start gap-3 lg:justify-end">
-        <button className="flex h-12 items-center gap-3 rounded-xl border border-sky-200/10 bg-blue-500/15 px-5 text-sm font-bold shadow-xl shadow-black/20 backdrop-blur-xl">
-          <FilterBold className="text-blue-300" size={18} />
-          Filter Peta
+      <div className="pointer-events-auto flex justify-start gap-1.5 sm:gap-2 lg:justify-end">
+        <button className="flex h-8 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-lg border border-sky-200/10 bg-blue-500/15 px-2 sm:px-4 text-xs font-bold shadow-lg shadow-black/20 backdrop-blur-xl whitespace-nowrap">
+          <FilterBold className="text-blue-300" size={14} />
+          <span className="hidden sm:inline">Filter Peta</span>
+          <span className="sm:hidden">Filter</span>
         </button>
-        <button className="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-200/10 bg-[#071728]/85 shadow-xl shadow-black/20 backdrop-blur-xl" aria-label="Settings">
-          <SettingsBold size={22} />
+        <button className="flex h-8 sm:h-10 w-8 sm:w-10 items-center justify-center rounded-lg border border-sky-200/10 bg-[#071728]/85 shadow-lg shadow-black/20 backdrop-blur-xl" aria-label="Settings">
+          <SettingsBold size={16} />
         </button>
       </div>
     </header>
@@ -175,20 +176,20 @@ function HeaderCenter() {
 
 function LeftColumn() {
   return (
-    <aside className="z-20 mt-24 space-y-5 lg:mt-20 xl:pt-16">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {metricCards.map((item) => {
+    <aside className="z-20 mt-20 space-y-3 md:mt-24 md:pt-16">
+      <div className="grid grid-cols-2 gap-2 lg:gap-2 md:gap-2">
+        {metricCards.slice(0, 2).map((item) => {
           const Icon = item.icon;
           return (
-            <GlassPanel className="p-5" key={item.label}>
-              <div className="flex items-center gap-4">
-                <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-${item.color}-500/15 text-${item.color}-300 shadow-lg`}>
-                  <Icon size={32} />
+            <GlassPanel className="p-2 sm:p-3" key={item.label}>
+              <div className="flex flex-col items-start gap-1.5">
+                <div className={`flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-lg bg-${item.color}-500/15 text-${item.color}-300 shadow-md flex-shrink-0`}>
+                  <Icon size={16} />
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-300">{item.label}</p>
-                  <p className={`mt-1 text-2xl font-black ${item.value === "Sedang" ? "text-yellow-300" : "text-white"}`}>{item.value}</p>
-                  <p className={`mt-1 text-xs ${item.noteColor}`}>{item.note}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium text-slate-300 line-clamp-2">{item.label}</p>
+                  <p className={`mt-0.5 text-base sm:text-lg font-black truncate ${item.value === "Sedang" ? "text-yellow-300" : "text-white"}`}>{item.value}</p>
+                  <p className={`mt-0.5 text-xs truncate ${item.noteColor}`}>{item.note}</p>
                 </div>
               </div>
             </GlassPanel>
@@ -196,18 +197,18 @@ function LeftColumn() {
         })}
       </div>
 
-      <GlassPanel className="p-5">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-base font-black uppercase">Trend Kendaraan <span className="text-blue-300">(Hari Ini)</span></h2>
-          <button className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs text-blue-200">Per Jam</button>
+      <GlassPanel className="hidden md:block p-2 sm:p-3">
+        <div className="mb-2 sm:mb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <h2 className="text-xs sm:text-sm font-black uppercase">Trend Kendaraan <span className="text-blue-300">(Hari Ini)</span></h2>
+          <button className="rounded-lg border border-white/10 bg-white/5 px-2 sm:px-3 py-1 text-xs text-blue-200 whitespace-nowrap">Per Jam</button>
         </div>
-        <div className="mb-4 flex gap-7 text-xs text-slate-300">
+        <div className="mb-2 flex gap-2 sm:gap-4 text-xs text-slate-300 flex-wrap">
           <Legend color="bg-emerald-400" label="Motor" />
           <Legend color="bg-blue-500" label="Mobil" />
           <Legend color="bg-yellow-400" label="Truk" />
           <Legend color="bg-violet-500" label="Bus" />
         </div>
-        <svg className="h-60 w-full overflow-visible" viewBox="0 0 620 240" role="img" aria-label="Vehicle trend chart">
+        <svg className="h-40 sm:h-48 w-full overflow-visible" viewBox="0 0 620 240" role="img" aria-label="Vehicle trend chart">
           {[40, 88, 136, 184, 232].map((y) => <line key={y} x1="28" x2="608" y1={y} y2={y} stroke="rgba(148,163,184,0.13)" />)}
           {[0, 1, 2, 3, 4].map((i) => <text key={i} x="0" y={232 - i * 48} fill="#94a3b8" fontSize="12">{i * 2}K</text>)}
           {chartLines.map((line) => (
@@ -225,21 +226,23 @@ function LeftColumn() {
         </svg>
       </GlassPanel>
 
-      <GlassPanel className="p-5">
-        <h2 className="mb-5 text-base font-black uppercase">5 Persimpangan Terpadat</h2>
-        <div className="grid grid-cols-[36px_1fr_110px_92px] gap-3 px-2 pb-3 text-xs text-slate-400">
+      <GlassPanel className="hidden md:block p-2 sm:p-3">
+        <h2 className="mb-2 sm:mb-3 text-xs sm:text-sm font-black uppercase">5 Persimpangan Terpadat</h2>
+        <div className="hidden sm:grid grid-cols-[28px_1fr_80px_70px] gap-2 px-1 pb-2 text-xs text-slate-400">
           <span />
           <span>Lokasi</span>
           <span>Kepadatan</span>
           <span>Kecepatan</span>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-2">
           {intersections.map(([name, density, speed], index) => (
-            <div className="grid grid-cols-[36px_1fr_110px_92px] items-center gap-3 text-sm" key={name}>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-600/70 font-bold">{index + 1}</span>
-              <span className="font-semibold">{name}</span>
-              <span className={`w-fit rounded-lg px-3 py-1 text-xs font-bold ${densityClass(density)}`}>{density}</span>
-              <span>{speed}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-[28px_1fr_80px_70px] items-start sm:items-center gap-1.5 sm:gap-2 text-xs sm:text-sm" key={name}>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-600/70 font-bold text-xs flex-shrink-0">{index + 1}</span>
+              <div className="sm:contents">
+                <span className="font-semibold truncate">{name}</span>
+                <span className={`w-fit rounded-md px-2 py-0.5 text-xs font-bold ${densityClass(density)}`}>{density}</span>
+                <span className="text-slate-300 truncate">{speed}</span>
+              </div>
             </div>
           ))}
         </div>
@@ -250,59 +253,76 @@ function LeftColumn() {
 
 function RightColumn() {
   return (
-    <aside className="z-20 mt-0 space-y-5 xl:mt-24 xl:pt-12">
-      <GlassPanel className="p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-black uppercase text-blue-200">Live CCTV</h2>
-            <p className="mt-2 text-lg font-black">Pasteur - Surya Sumantri</p>
-          </div>
-          <span className="flex items-center gap-2 text-sm font-bold"><span className="h-3 w-3 rounded-full bg-emerald-400" />Live</span>
+    <aside className="z-20 mt-20 space-y-3 md:mt-24 md:pt-16">
+      <div className="grid grid-cols-2 gap-2 lg:gap-2 md:gap-2">
+        {metricCards.slice(2, 4).map((item) => {
+          const Icon = item.icon;
+          return (
+            <GlassPanel className="p-2 sm:p-3" key={item.label}>
+              <div className="flex flex-col items-start gap-1.5">
+                <div className={`flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-lg bg-${item.color}-500/15 text-${item.color}-300 shadow-md flex-shrink-0`}>
+                  <Icon size={16} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium text-slate-300 line-clamp-2">{item.label}</p>
+                  <p className={`mt-0.5 text-base sm:text-lg font-black truncate ${item.value === "Sedang" ? "text-yellow-300" : "text-white"}`}>{item.value}</p>
+                  <p className={`mt-0.5 text-xs truncate ${item.noteColor}`}>{item.note}</p>
+                </div>
+              </div>
+            </GlassPanel>
+          );
+        })}
+      </div>
+
+      <GlassPanel className="hidden md:block p-2 sm:p-3">
+        <div className="mb-2 sm:mb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
+          <h2 className="text-xs font-black uppercase text-blue-200">Live CCTV</h2>
+          <span className="flex items-center gap-1.5 text-xs font-bold whitespace-nowrap flex-shrink-0"><span className="h-2 w-2 rounded-full bg-emerald-400" />Live</span>
         </div>
-        <div className="relative h-64 overflow-hidden rounded-xl border border-white/10 bg-slate-900">
+        <div className="relative h-36 sm:h-40 lg:h-52 overflow-hidden rounded-xl border border-white/10 bg-slate-900">
           <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(34,197,94,0.35)_0_18%,transparent_18%_100%),linear-gradient(20deg,transparent_0_42%,rgba(71,85,105,0.9)_42%_59%,transparent_59%_100%),radial-gradient(circle_at_70%_20%,rgba(148,163,184,0.65),transparent_20%),linear-gradient(#334155,#0f172a)]" />
           <div className="absolute left-[42%] top-0 h-full w-24 skew-x-[-14deg] bg-slate-700/80" />
           {Array.from({ length: 11 }).map((_, i) => <span className="absolute h-5 w-9 rounded bg-slate-200/80 shadow" key={i} style={{ left: `${34 + (i % 4) * 10}%`, top: `${20 + i * 7}%` }} />)}
-          <div className="absolute bottom-3 left-4 rounded-lg bg-black/55 px-3 py-2 text-sm">FPS: 30</div>
-          <div className="absolute bottom-3 right-4 rounded-lg bg-black/55 px-3 py-2 text-sm">AI Aktif <span className="ml-1 inline-block h-2 w-2 rounded-full bg-emerald-400" /></div>
+          <div className="absolute bottom-1.5 left-2 rounded-lg bg-black/55 px-1.5 py-0.5 text-xs">FPS: 30</div>
+          <div className="absolute bottom-1.5 right-2 rounded-lg bg-black/55 px-1.5 py-0.5 text-xs">AI Aktif <span className="ml-1 inline-block h-2 w-2 rounded-full bg-emerald-400" /></div>
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-5">
-        <h2 className="mb-4 text-base font-black uppercase">Komposisi Kendaraan <span className="text-slate-300">(Hari Ini)</span></h2>
-        <div className="flex items-center gap-8">
-          <div className="relative h-48 w-48 rounded-full bg-[conic-gradient(#34d399_0_63%,#3b82f6_63%_91%,#facc15_91%_97%,#8b5cf6_97%_100%)] shadow-[0_0_40px_rgba(52,211,153,0.22)]">
-            <div className="absolute inset-11 flex flex-col items-center justify-center rounded-full bg-[#071728]">
-              <span className="text-2xl font-black">287.245</span>
-              <span className="text-sm text-slate-300">Total</span>
+      <GlassPanel className="hidden md:block p-2 sm:p-3">
+        <h2 className="mb-2 sm:mb-3 text-xs sm:text-sm font-black uppercase">Komposisi Kendaraan <span className="text-slate-300">(Hari Ini)</span></h2>
+        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+          <div className="relative h-32 sm:h-36 w-32 sm:w-36 flex-shrink-0 rounded-full bg-[conic-gradient(#34d399_0_63%,#3b82f6_63%_91%,#facc15_91%_97%,#8b5cf6_97%_100%)] shadow-[0_0_40px_rgba(52,211,153,0.22)]">
+            <div className="absolute inset-8 flex flex-col items-center justify-center rounded-full bg-[#071728]">
+              <span className="text-sm sm:text-lg font-black text-center">287.245</span>
+              <span className="text-xs text-slate-300">Total</span>
             </div>
           </div>
-          <div className="flex-1 space-y-4">
+          <div className="flex-1 w-full space-y-1.5 sm:space-y-2">
             {vehicleComposition.map(([name, percent, total, color]) => (
-              <div className="grid grid-cols-[1fr_48px_78px] items-center gap-4 text-sm" key={name}>
-                <span className="flex items-center gap-2"><span className={`h-3 w-3 rounded ${color}`} />{name}</span>
-                <span className="font-bold">{percent}</span>
-                <span className="text-right text-slate-300">{total}</span>
+              <div className="grid grid-cols-[1fr_40px_60px] sm:grid-cols-[1fr_48px_70px] items-center gap-2 text-xs sm:text-sm" key={name}>
+                <span className="flex items-center gap-1.5 min-w-0"><span className={`h-2.5 w-2.5 rounded flex-shrink-0 ${color}`} /><span className="truncate">{name}</span></span>
+                <span className="font-bold text-right sm:text-left">{percent}</span>
+                <span className="text-right text-slate-300 truncate">{total}</span>
               </div>
             ))}
           </div>
         </div>
       </GlassPanel>
 
-      <GlassPanel className="p-5">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-base font-black uppercase">Insiden Terbaru</h2>
-          <a className="text-sm text-blue-300" href="#">Lihat Semua</a>
+      <GlassPanel className="hidden md:block p-2 sm:p-3">
+        <div className="mb-2 sm:mb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
+          <h2 className="text-xs sm:text-sm font-black uppercase">Insiden Terbaru</h2>
+          <a className="text-xs text-blue-300 whitespace-nowrap flex-shrink-0" href="#">Lihat Semua</a>
         </div>
-        <div className="space-y-4">
+        <div className="space-y-2">
           {incidents.map(([title, place, time, level, color]) => (
-            <div className="grid grid-cols-[38px_1fr_62px] items-center gap-3" key={title}>
-              {color === "blue" ? <InfoCircleBold className={incidentIconColor(color)} size={28} /> : <DangerTriangleBold className={incidentIconColor(color)} size={28} />}
-              <div>
-                <p className="font-semibold">{title}</p>
-                <p className="text-sm text-slate-300">{place}</p>
+            <div className="grid grid-cols-[30px_1fr_50px] sm:grid-cols-[36px_1fr_60px] items-start sm:items-center gap-1.5 sm:gap-2" key={title}>
+              {color === "blue" ? <InfoCircleBold className={`${incidentIconColor(color)} flex-shrink-0`} size={20} /> : <DangerTriangleBold className={`${incidentIconColor(color)} flex-shrink-0`} size={20} />}
+              <div className="min-w-0">
+                <p className="font-semibold text-xs sm:text-sm truncate">{title}</p>
+                <p className="text-xs text-slate-300 truncate">{place}</p>
               </div>
-              <div className="text-right text-sm">
+              <div className="text-right text-xs flex-shrink-0">
                 <p>{time}</p>
                 <p className={level === "Tinggi" ? "text-red-300" : level === "Sedang" ? "text-yellow-300" : "text-emerald-300"}>{level}</p>
               </div>
@@ -317,7 +337,7 @@ function RightColumn() {
 function MapStage() {
   return (
     <section className="absolute inset-0 z-10 overflow-hidden">
-      <div className="absolute inset-x-[22%] bottom-[8%] top-[10%] hidden xl:block">
+      <div className="absolute inset-x-[8%] bottom-[8%] top-[10%] hidden md:block inset-x-[15%] lg:inset-x-[22%]">
         <div className="absolute inset-0 rounded-[48px] bg-[radial-gradient(circle_at_52%_48%,rgba(59,130,246,0.2),transparent_34%),radial-gradient(circle_at_50%_50%,rgba(15,23,42,0.15),rgba(2,6,23,0.65)_70%)]" />
         <div className="absolute inset-0 scale-110 rotate-x-[56deg] rotate-z-[-29deg] transform-gpu">
           <div className="absolute inset-[5%] rounded-[52px] bg-[linear-gradient(135deg,rgba(30,41,59,0.88),rgba(15,23,42,0.62)),repeating-linear-gradient(90deg,transparent_0_58px,rgba(56,189,248,0.1)_58px_61px),repeating-linear-gradient(0deg,transparent_0_58px,rgba(56,189,248,0.08)_58px_61px)] shadow-[0_70px_160px_rgba(0,0,0,0.72)]" />
@@ -350,8 +370,8 @@ function CctvPin({ name, x, y, tone }: { name: string; x: string; y: string; ton
     <div className="absolute z-20" style={{ left: x, top: y }}>
       <div className="relative -translate-x-1/2 -translate-y-1/2">
         <span className={`absolute left-1/2 top-12 h-5 w-5 -translate-x-1/2 rounded-full bg-white/80 blur-md ${tone === "red" ? "shadow-red-400" : tone === "yellow" ? "shadow-yellow-300" : "shadow-emerald-300"}`} />
-        <div className={`flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br text-white shadow-2xl ring-8 ${pinClass(tone)}`}>
-          <CameraBold size={25} />
+        <div className={`flex h-12 sm:h-14 w-12 sm:w-14 items-center justify-center rounded-full bg-gradient-to-br text-white shadow-2xl ring-8 ${pinClass(tone)}`}>
+          <CameraBold size={20} className="sm:w-6 sm:h-6" />
         </div>
         <div className={`mx-auto h-8 w-1.5 bg-gradient-to-b ${tone === "red" ? "from-red-400" : tone === "yellow" ? "from-yellow-300" : "from-emerald-300"} to-transparent`} />
         <div className="absolute left-12 top-2 whitespace-nowrap rounded-full bg-slate-950/70 px-3 py-1 text-xs font-bold shadow-lg backdrop-blur-md">{name}</div>
@@ -362,13 +382,13 @@ function CctvPin({ name, x, y, tone }: { name: string; x: string; y: string; ton
 
 function MapControls() {
   return (
-    <div className="pointer-events-auto absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-4">
-      <button className="h-14 rounded-2xl bg-blue-600 px-5 text-xl font-black shadow-2xl shadow-blue-600/40">3D</button>
-      <button className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#071728]/80 backdrop-blur-xl"><LayersMinimalisticBold size={24} /></button>
-      <button className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#071728]/80 backdrop-blur-xl"><GPSBold className="text-blue-300" size={24} /></button>
-      <div className="flex overflow-hidden rounded-2xl border border-white/10 bg-[#071728]/80 backdrop-blur-xl">
-        <button className="flex h-14 w-14 items-center justify-center border-r border-white/10"><MinusCircleLinear size={24} /></button>
-        <button className="flex h-14 w-14 items-center justify-center"><AddCircleLinear size={24} /></button>
+    <div className="pointer-events-auto absolute bottom-20 sm:bottom-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 sm:gap-3">
+      <button className="h-9 sm:h-11 rounded-xl bg-blue-600 px-3 sm:px-4 text-sm sm:text-base font-black shadow-xl shadow-blue-600/40 whitespace-nowrap">3D</button>
+      <button className="flex h-9 sm:h-11 w-9 sm:w-11 items-center justify-center rounded-xl border border-white/10 bg-[#071728]/80 backdrop-blur-xl"><LayersMinimalisticBold size={16} /></button>
+      <button className="flex h-9 sm:h-11 w-9 sm:w-11 items-center justify-center rounded-xl border border-white/10 bg-[#071728]/80 backdrop-blur-xl"><GPSBold className="text-blue-300" size={16} /></button>
+      <div className="flex overflow-hidden rounded-xl border border-white/10 bg-[#071728]/80 backdrop-blur-xl">
+        <button className="flex h-9 sm:h-11 w-9 sm:w-11 items-center justify-center border-r border-white/10"><MinusCircleLinear size={16} /></button>
+        <button className="flex h-9 sm:h-11 w-9 sm:w-11 items-center justify-center"><AddCircleLinear size={16} /></button>
       </div>
     </div>
   );
@@ -376,21 +396,21 @@ function MapControls() {
 
 function Timeline() {
   return (
-    <GlassPanel className="absolute bottom-5 left-5 right-5 z-30 hidden p-5 xl:block xl:right-[520px]">
-      <h2 className="mb-4 text-sm font-black uppercase">Timeline Kepadatan</h2>
-      <div className="flex items-center gap-7">
-        <button className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-500/25 text-blue-200 shadow-[0_0_26px_rgba(59,130,246,0.55)]"><PlayBold size={26} /></button>
-        <div className="flex-1">
-          <div className="relative h-4 overflow-hidden rounded-full bg-slate-800">
+    <GlassPanel className="relative bottom-0 left-0 right-0 z-30 p-2 sm:p-3 md:mx-auto md:w-full md:max-w-2xl md:mt-4">
+      <h2 className="mb-2 text-xs font-black uppercase">Timeline Kepadatan</h2>
+      <div className="flex items-center gap-2 sm:gap-4">
+        <button className="flex h-9 sm:h-11 w-9 sm:w-11 items-center justify-center rounded-full bg-blue-500/25 text-blue-200 shadow-[0_0_26px_rgba(59,130,246,0.55)] flex-shrink-0"><PlayBold size={18} /></button>
+        <div className="flex-1 min-w-0">
+          <div className="relative h-3 overflow-hidden rounded-full bg-slate-800">
             <div className="absolute inset-y-0 left-0 w-[78%] rounded-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-red-500" />
-            <div className="absolute left-[73%] top-1/2 h-7 w-3 -translate-y-1/2 rounded-full bg-white shadow-lg" />
-            <span className="absolute left-[72%] -top-9 rounded-md bg-slate-950 px-2 py-1 text-xs">14:30</span>
+            <div className="absolute left-[73%] top-1/2 h-6 w-2.5 -translate-y-1/2 rounded-full bg-white shadow-lg" />
+            <span className="absolute left-[72%] -top-8 rounded-md bg-slate-950 px-1.5 py-0.5 text-xs">14:30</span>
           </div>
-          <div className="mt-4 grid grid-cols-6 text-sm text-slate-300">
+          <div className="mt-2 grid grid-cols-6 text-xs text-slate-300">
             <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>20:00</span><span className="text-right">24:00</span>
           </div>
         </div>
-        <span className="rounded-full bg-blue-600 px-4 py-1 text-sm font-black shadow-lg shadow-blue-500/40">Live</span>
+        <span className="rounded-full bg-blue-600 px-2 sm:px-3 py-0.5 text-xs font-black shadow-lg shadow-blue-500/40 whitespace-nowrap flex-shrink-0">Live</span>
       </div>
     </GlassPanel>
   );
